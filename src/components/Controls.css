@@ -1,0 +1,234 @@
+/* Colores institucionales de CECAR */
+:root {
+  --cecar-green: #006838;
+  --cecar-green-light: #008847;
+  --cecar-green-dark: #004d28;
+  --cecar-yellow: #FDB913;
+  --cecar-yellow-light: #FFD54F;
+  --cecar-yellow-dark: #F9A825;
+}
+
+.controls-container {
+  background: white;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+  position: sticky;
+  top: 20px;
+  z-index: 100;
+  border-top: 5px solid var(--cecar-green);
+}
+
+.controls-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.step-counter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--cecar-green) 0%, var(--cecar-green-light) 100%);
+  padding: 12px 20px;
+  border-radius: 25px;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(0, 104, 56, 0.3);
+}
+
+.step-label {
+  font-size: 0.9em;
+  opacity: 0.9;
+}
+
+.step-value {
+  font-size: 1.3em;
+  color: var(--cecar-yellow);
+}
+
+.algorithm-status {
+  display: flex;
+  align-items: center;
+}
+
+.status-badge {
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 0.95em;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.status-badge.waiting {
+  background: var(--cecar-yellow);
+  color: var(--cecar-green-dark);
+  font-weight: 700;
+}
+
+.status-badge.running {
+  background: var(--cecar-green);
+  color: var(--cecar-yellow);
+  animation: pulse 1.5s infinite;
+}
+
+.status-badge.completed {
+  background: linear-gradient(135deg, var(--cecar-yellow) 0%, var(--cecar-yellow-light) 100%);
+  color: var(--cecar-green-dark);
+  font-weight: 700;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.controls-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.btn {
+  flex: 1;
+  min-width: 150px;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--cecar-green) 0%, var(--cecar-green-light) 100%);
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--cecar-green-light) 0%, var(--cecar-green) 100%);
+}
+
+.btn-next {
+  background: linear-gradient(135deg, var(--cecar-yellow) 0%, var(--cecar-yellow-light) 100%);
+  color: var(--cecar-green-dark);
+  font-weight: 700;
+}
+
+.btn-next:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--cecar-yellow-light) 0%, var(--cecar-yellow) 100%);
+}
+
+.btn-finish {
+  background: linear-gradient(135deg, var(--cecar-green-light) 0%, var(--cecar-yellow) 100%);
+  color: white;
+  font-weight: 700;
+}
+
+.btn-finish:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--cecar-yellow) 0%, var(--cecar-green-light) 100%);
+}
+
+.btn-reset {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  color: white;
+}
+
+.btn-reset:hover:not(:disabled) {
+  background: linear-gradient(135deg, #fee140 0%, #fa709a 100%);
+}
+
+.progress-indicator {
+  margin-top: 20px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: #e9ecef;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cecar-green) 0%, var(--cecar-yellow) 100%);
+  transition: width 0.5s ease;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 104, 56, 0.4);
+}
+
+.progress-text {
+  display: block;
+  text-align: center;
+  color: var(--cecar-green);
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .controls-container {
+    padding: 20px;
+    position: relative;
+    top: 0;
+  }
+
+  .controls-info {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .step-counter {
+    justify-content: center;
+  }
+
+  .controls-buttons {
+    flex-direction: column;
+  }
+
+  .btn {
+    min-width: 100%;
+  }
+}
