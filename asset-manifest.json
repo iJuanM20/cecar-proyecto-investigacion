@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/cecar-proyecto-investigacion/static/css/main.6c8ef37f.css",
+    "main.js": "/cecar-proyecto-investigacion/static/js/main.b677b23c.js",
+    "index.html": "/cecar-proyecto-investigacion/index.html",
+    "main.6c8ef37f.css.map": "/cecar-proyecto-investigacion/static/css/main.6c8ef37f.css.map",
+    "main.b677b23c.js.map": "/cecar-proyecto-investigacion/static/js/main.b677b23c.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.6c8ef37f.css",
+    "static/js/main.b677b23c.js"
+  ]
+}
